@@ -1,0 +1,194 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8f7f1;
+  color: #303d32;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.landing-page {
+  min-height: 100vh;
+}
+
+.navbar {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e7e7dc;
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 600;
+}
+
+.brand span {
+  color: #9aab85;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: #526052;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nav-button {
+  background: transparent;
+  border: 1px solid #87977e;
+  color: #354535;
+  padding: 12px 22px;
+  border-radius: 30px;
+}
+
+.hero-section {
+  min-height: 650px;
+  padding: 75px 10%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.eyebrow {
+  color: #87977e;
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 6vw, 76px);
+  line-height: 1.13;
+  font-weight: 400;
+  margin: 25px 0;
+}
+
+.hero-content h1 span {
+  color: #91a17d;
+  font-style: italic;
+}
+
+.hero-description {
+  color: #72796e;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 440px;
+}
+
+.primary-button {
+  margin-top: 25px;
+  background: #52684f;
+  color: white;
+  border: none;
+  padding: 17px 27px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.primary-button:hover {
+  background: #3d523b;
+}
+
+.small-note {
+  color: #92978c;
+  font-size: 10px;
+  margin-top: 22px;
+}
+
+.hero-visual {
+  min-height: 450px;
+  border-radius: 220px 220px 15px 15px;
+  background: linear-gradient(145deg, #dfe6d6, #b5c2a5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px;
+}
+
+.weather-card {
+  background: rgba(255, 255, 255, 0.78);
+  padding: 40px 30px;
+  border-radius: 15px;
+  text-align: center;
+  width: 100%;
+  max-width: 320px;
+}
+
+.weather-card span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #87977e;
+}
+
+.weather-icon {
+  font-size: 65px;
+  margin: 20px;
+  color: #c79b52;
+}
+
+.weather-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.weather-card p {
+  font-size: 12px;
+  color: #777f72;
+}
+
+.intro-section {
+  text-align: center;
+  padding: 90px 20px;
+  background: #eeefe7;
+}
+
+.intro-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 400;
+}
+
+.intro-section > p:last-child {
+  max-width: 550px;
+  margin: auto;
+  color: #72796e;
+  line-height: 1.8;
+}
+
+@media (max-width: 750px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr;
+    padding: 55px 7%;
+  }
+
+  .hero-visual {
+    min-height: 350px;
+  }
+}
+
