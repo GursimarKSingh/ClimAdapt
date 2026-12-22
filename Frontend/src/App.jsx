@@ -1,6 +1,14 @@
 import './App.css'
+import { useState } from 'react'
+import Questionnaire from './Questionnaire'
 
 function App() {
+  const [showQuestionnaire, setShowQuestionnaire] = useState(false)
+
+  if (showQuestionnaire) {
+    return <Questionnaire />
+  }
+
   return (
     <main className="landing-page">
       <nav className="navbar">
@@ -24,11 +32,14 @@ function App() {
 
           <p className="hero-description">
             Your environment changes every day. Your skincare should
-            understand that. Discover a routine that adapts to the
+            too. Create a routine that adapts to the
             world around you.
           </p>
 
-          <button className="primary-button">
+          <button
+            className="primary-button"
+            onClick={() => setShowQuestionnaire(true)}
+            >
             Discover Your Skin Profile →
           </button>
 
