@@ -1,20 +1,42 @@
-
 import { useState } from 'react'
 import './Questionnaire.css'
+import LocationAccess from './LocationAccess'
 
 const questions = [
   {
-    category: 'GETTING TO KNOW YOUR SKIN',
+    id: 'selfType',
+    category: 'YOUR SKIN',
     question: 'How would you describe your skin type?',
-    description: "Every skin journey is different. Let's start with yours.",
-    multiple: false,
-    options: ['Dry', 'Oily', 'Combination', 'Normal', 'Sensitive', 'Not sure']
+    description: 'Pick the closest match.',
+    options: [
+      'Dry',
+      'Oily',
+      'Combination',
+      'Normal',
+      'Sensitive',
+      'Not sure'
+    ]
   },
   {
-    category: 'YOUR SKIN CONCERNS',
-    question: 'What are your biggest skincare concerns?',
-    description: 'Select everything you would like to address.',
+    id: 'skinType',
+    category: 'YOUR SKIN',
+    question: 'A few hours after washing, how does your skin feel?',
+    description: 'Think of when you have nothing applied.',
+    options: [
+      'Tight or flaky',
+      'Shiny all over',
+      'Shiny on forehead and nose only',
+      'Comfortable',
+      'Not sure'
+    ]
+  },
+  {
+    id: 'concerns',
+    category: 'YOUR SKIN',
+    question: 'Which concerns matter most right now?',
+    description: 'Choose up to two.',
     multiple: true,
+    max: 2,
     options: [
       'Acne and breakouts',
       'Dryness',
@@ -26,60 +48,98 @@ const questions = [
     ]
   },
   {
-    category: 'YOUR SKIN CONCERNS',
-    question: 'How does your skin typically react to new skincare products?',
-    description: 'Help us understand how sensitive your skin may be.',
-    multiple: false,
+    id: 'reactions',
+    category: 'YOUR SKIN',
+    question: 'In the past year, has a product made your skin sting, turn red or break out?',
+    description: 'This helps us judge sensitivity.',
     options: [
-      'Rarely experiences irritation',
-      'Sometimes experiences irritation',
-      'Frequently experiences irritation',
+      'No',
+      'Once or twice',
+      'Several times',
+      'I have not tried anything new'
+    ]
+  },
+  {
+    id: 'routine',
+    category: 'YOUR SKIN',
+    question: 'What is in your routine now?',
+    description: 'Select all that apply.',
+    multiple: true,
+    exclusive: 'None of these',
+    options: [
+      'Cleanser',
+      'Moisturizer',
+      'Sunscreen',
+      'Retinoid',
+      'Exfoliating acids',
+      'None of these'
+    ]
+  },
+  {
+    id: 'avoid',
+    category: 'YOUR SKIN',
+    question: 'Is there anything you need to avoid?',
+    description: 'Select all that apply.',
+    multiple: true,
+    exclusive: 'Nothing I know of',
+    options: [
+      'Fragrance',
+      'Certain ingredients',
+      'Something a doctor told me not to use',
+      'Nothing I know of'
+    ]
+  },
+  {
+    id: 'outdoors',
+    category: 'YOUR ENVIRONMENT',
+    question: 'On a typical day, how long are you outside in daylight?',
+    description: 'A rough guess is fine.',
+    options: [
+      'Under 30 minutes',
+      '30 minutes to 2 hours',
+      '2 to 4 hours',
+      'Over 4 hours'
+    ]
+  },
+  {
+    id: 'air',
+    category: 'YOUR ENVIRONMENT',
+    question: 'Where you spend most of the day, how is the air?',
+    description: 'Indoor air affects skin too.',
+    options: [
+      'Air-conditioned',
+      'Heated',
+      'Humid',
+      'Changes often',
       'Not sure'
     ]
   },
   {
+    id: 'weather',
     category: 'YOUR ENVIRONMENT',
-    question: 'How often are you exposed to outdoor conditions?',
-    description: 'Think about your typical day.',
-    multiple: false,
-    options: ['Rarely', 'Occasionally', 'Frequently', 'Most of the day']
-  },
-  {
-    category: 'YOUR ENVIRONMENT',
-    question: 'What type of environment do you spend most of your time in?',
-    description: 'Your surroundings can influence your skin.',
-    multiple: false,
+    question: 'What happens to your skin when the weather changes?',
+    description: 'Select all that apply.',
+    multiple: true,
+    exclusive: 'No pattern that I have noticed',
     options: [
-      'Urban (city environment)',
-      'Suburban',
-      'Rural',
-      'Mostly indoors'
+      'Drier in cold weather',
+      'Oilier in hot weather',
+      'More breakouts in humid weather',
+      'Irritated when the weather shifts',
+      'No pattern that I have noticed'
     ]
   },
   {
-    category: 'YOUR ENVIRONMENT',
-    question: 'Have you noticed your skin changing with the weather?',
-    description: 'Think about different seasons and weather conditions.',
-    multiple: false,
-    options: [
-      'My skin becomes drier in cold weather',
-      'My skin becomes oilier in hot weather',
-      'I experience more breakouts in humid weather',
-      'My skin becomes irritated during weather changes',
-      "I haven't noticed a pattern"
-    ]
-  },
-  {
+    id: 'goals',
     category: 'YOUR GOALS',
-    question: 'What would you most like ClimAdapt to help you with?',
-    description: 'Choose the benefits that matter most to you.',
+    question: 'What would you check ClimAdapt for each morning?',
+    description: 'Select all that apply.',
     multiple: true,
     options: [
-      'Understanding how weather affects my skin',
-      'Personalized skincare recommendations',
-      'Adjusting my skincare to daily weather',
-      'Finding products suited to my skin concerns',
-      'Understanding environmental effects on my skin'
+      'What to use today',
+      'UV protection',
+      'Which product to skip',
+      'Tracking flare-ups'
     ]
   }
 ]
@@ -91,24 +151,31 @@ function Questionnaire() {
   const [error, setError] = useState(false)
 
   const question = questions[currentQuestion]
-  const currentAnswer = answers[currentQuestion]
+  const currentAnswer = answers[question.id]
   const progress = ((currentQuestion + 1) / questions.length) * 100
 
   function selectAnswer(option) {
     setError(false)
 
     setAnswers(previous => {
-      if (question.multiple) {
-        const selected = previous[currentQuestion] || []
-
-        const updated = selected.includes(option)
-          ? selected.filter(item => item !== option)
-          : [...selected, option]
-
-        return { ...previous, [currentQuestion]: updated }
+      if (!question.multiple) {
+        return { ...previous, [question.id]: option }
       }
 
-      return { ...previous, [currentQuestion]: option }
+      const selected = previous[question.id] || []
+      let updated
+
+      if (selected.includes(option)) {
+        updated = selected.filter(item => item !== option)
+      } else if (option === question.exclusive) {
+        updated = [option]
+      } else {
+        updated = [...selected.filter(item => item !== question.exclusive), option]
+        // keep only the newest picks when there is a limit
+        if (question.max) updated = updated.slice(-question.max)
+      }
+
+      return { ...previous, [question.id]: updated }
     })
   }
 
@@ -159,21 +226,32 @@ function Questionnaire() {
           </p>
 
           <div className="profile-results">
-            {questions.map((item, index) => (
-              <div className="profile-result" key={index}>
+            {questions.map(item => (
+              <div className="profile-result" key={item.id}>
                 <span>{item.question}</span>
                 <strong>
-                  {Array.isArray(answers[index])
-                    ? answers[index].join(', ')
-                    : answers[index]}
+                  {Array.isArray(answers[item.id])
+                    ? answers[item.id].join(', ')
+                    : answers[item.id]}
                 </strong>
               </div>
             ))}
           </div>
 
-          <button className="continue-button" onClick={restartQuestionnaire}>
-            Start again →
+          <LocationAccess />
+
+          <button type="button" className="continue-button">
+            See skin profile
           </button>
+
+          <div className="question-navigation">
+            <button className="back-button" onClick={goBack}>
+              ← Edit answers
+            </button>
+            <button className="continue-button" onClick={restartQuestionnaire}>
+              Start again →
+            </button>
+          </div>
         </div>
       </main>
     )
@@ -186,7 +264,7 @@ function Questionnaire() {
         <header className="questionnaire-header">
           <span className="brand-name">ClimAdapt<span>®</span></span>
           <span className="question-count">
-            {String(currentQuestion + 1).padStart(2, '0')} / 07
+            {String(currentQuestion + 1).padStart(2, '0')} / {String(questions.length).padStart(2, '0')}
           </span>
         </header>
 
@@ -203,10 +281,6 @@ function Questionnaire() {
           <h1>{question.question}</h1>
 
           <p className="question-description">{question.description}</p>
-
-          {question.multiple && (
-            <p className="selection-hint">SELECT ALL THAT APPLY</p>
-          )}
 
           <div className="answer-options">
             {question.options.map((option, index) => {
@@ -252,7 +326,7 @@ function Questionnaire() {
             {currentQuestion === questions.length - 1
               ? 'Create my profile'
               : 'Continue'}
-            →
+            {' '}→
           </button>
         </footer>
 

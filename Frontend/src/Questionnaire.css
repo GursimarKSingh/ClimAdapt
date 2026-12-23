@@ -199,6 +199,11 @@
   background: #50694f;
 }
 
+.profile-button {
+  display: block;
+  margin: 24px auto;
+}
+
 .results-card {
   max-width: 760px;
 }
